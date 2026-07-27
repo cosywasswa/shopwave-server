@@ -1,0 +1,16 @@
+name: shopwave-app
+services:
+  postgres:
+    image: postgres:alpine
+    container_name: shopwave_postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: shopwave
+      POSTGRES_PASSWORD: shopwave
+      POSTGRES_DB: shopwave-db
+    ports:
+      - "5432:5432"
+    volumes:
+      - shopwaveData:/var/lib/postgresql/data
+volumes:
+  shopwaveData:
