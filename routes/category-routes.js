@@ -3,7 +3,7 @@ import {createCategory, getCategories} from '../controllers/category-controller.
 
 const router = express.Router()
 
-router.post('/categoris', createCategory)
+router.post('/categories', createCategory)
 router.get('/categories', getCategories)
 
 export default router;

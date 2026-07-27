@@ -17,3 +17,7 @@ export const productValidation = Joi.object({
     price: Joi.number().required(),
     categoryId: Joi.number().required()
 })
+
+export const categoryValidation = Joi.object({
+    name: Joi.string().required()
+})
