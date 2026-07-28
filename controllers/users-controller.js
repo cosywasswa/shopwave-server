@@ -61,7 +61,7 @@ export const login = async(req, res)=>{
 
         const {password:_, ...formatedUser} = existingUser;
 
-        return res.status(200).json({success: true, data: formatedUser, token: `Bearer ${token}`})
+        return res.status(200).json({success: true, user: formatedUser, token: `${token}`})
     } catch (error) {
     return res.status(500).json({message: "Server error"})
     }
