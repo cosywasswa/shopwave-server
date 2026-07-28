@@ -5,7 +5,7 @@ import { authenticate } from "../utilities/authentication.js";
 
 const router = express.Router()
 
-router.post('/productsRoute', authenticate, upload.single("image"), createProduct)
-router.get('/productsRoute', authenticate, getProducts)
+router.post('/products', authenticate, upload.single("image"), createProduct)
+router.get('/products', authenticate, getProducts)
 
 export default router;

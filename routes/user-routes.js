@@ -4,6 +4,6 @@ import {createUser, login} from '../controllers/users-controller.js'
 const router = express.Router()
 
 router.post('/users', createUser);
-router.post('/loginRoute', login)
+router.post('/login', login)
 
 export default router;
