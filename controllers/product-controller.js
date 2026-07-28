@@ -42,9 +42,10 @@ export const getProducts = async(req, res)=>{
             }
         })
         const formatedProducts = products.map((product)=>({
+            id: product.id,
             name: product.name,
             description: product.description,
-            price: product.price,
+            price: Number(product.price),
             imageUrl: product.imageUrl,
             category: product.category.name
         }))
