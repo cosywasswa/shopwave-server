@@ -55,3 +55,30 @@ export const getProducts = async(req, res)=>{
     }
     
 }
+
+export const getProduct = async(req, res)=>{
+    try {
+        const {id} = req.params;
+        const product = await prisma.product.findUnique({
+            where: {
+                id
+            },
+            include: {
+                category: true
+            }
+        })
+        const formatedProduct = {
+            id: product.id,
+            name: product.name,
+            description: product.description,
+            price: Number(product.price),
+            imageUrl: product.imageUrl,
+            category: product.category.name
+
+        }
+
+        return res.status(200).json({data: formatedProduct})
+    } catch (error) {
+        return res.status(500).json({message: error.message})
+    }
+}
