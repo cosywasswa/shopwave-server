@@ -61,7 +61,7 @@ export const getProduct = async(req, res)=>{
         const {id} = req.params;
         const product = await prisma.product.findUnique({
             where: {
-                id
+                id: BigInt(req.params)
             },
             include: {
                 category: true
